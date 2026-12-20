@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetroLuxe — Swiss Timepieces</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#">RETRO<span>LUXE</span></a>
+      <div class="nav-links">
+        <a href="#collection">Collection</a>
+        <a href="#heritage">Heritage</a>
+      </div>
+      <div class="cart-pill" id="cartSummary">Bag (0) · PKR 0</div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">CURATED SWISS HOROLOGY</p>
+      <h1>Timeless Precision.<br />Worn for Generations.</h1>
+      <p class="hero-sub">
+        Authentic Tissot and Rado timepieces, curated for collectors across Pakistan.
+        Every watch ships insured in its original presentation box.
+      </p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-primary">Explore Collection</a>
+        <span class="status-note" id="statusMessage">Free insured delivery nationwide</span>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
+        alt="Luxury wristwatch close-up"
+      />
+    </div>
+  </section>
+
+  <main id="collection">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">THE COLLECTION</p>
+        <h2>Tissot &amp; Rado</h2>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterWatches('all', this)">All</button>
+        <button class="filter-btn" onclick="filterWatches('tissot', this)">Tissot</button>
+        <button class="filter-btn" onclick="filterWatches('rado', this)">Rado</button>
+      </div>
+    </div>
+
+    <section class="grid" id="watchGrid">
+      <article class="card" data-brand="tissot">
+        <div class="img-wrap">
+          <span class="badge">Tissot</span>
+          <img
+            src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80"
+            alt="Tissot PRX Powermatic 80"
+          />
+        </div>
+        <div class="card-body">
+          <h3>Tissot PRX Powermatic 80</h3>
+          <p class="meta">40mm · Automatic · Sapphire Crystal</p>
+          <div class="price-row">
+            <span class="price">PKR 225,000</span>
+            <button class="add-btn" onclick="addToBag(225000, 'Tissot PRX Powermatic 80')">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-brand="rado">
+        <div class="img-wrap">
+          <span class="badge">Rado</span>
+          <img
+            src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=80"
+            alt="Rado Captain Cook Automatic"
+          />
+        </div>
+        <div class="card-body">
+          <h3>Rado Captain Cook</h3>
+          <p class="meta">42mm · High-Tech Ceramic · 300m WR</p>
+          <div class="price-row">
+            <span class="price">PKR 695,000</span>
+            <button class="add-btn" onclick="addToBag(695000, 'Rado Captain Cook')">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-brand="tissot">
+        <div class="img-wrap">
+          <span class="badge">Tissot</span>
+          <img
+            src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80"
+            alt="Tissot Le Locle Automatic"
+          />
+        </div>
+        <div class="card-body">
+          <h3>Tissot Le Locle</h3>
+          <p class="meta">39.3mm · Leather Strap · Dress Watch</p>
+          <div class="price-row">
+            <span class="price">PKR 198,000</span>
+            <button class="add-btn" onclick="addToBag(198000, 'Tissot Le Locle')">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-brand="rado">
+        <div class="img-wrap">
+          <span class="badge">Rado</span>
+          <img
+            src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=800&q=80"
+            alt="Rado Centrix Open Heart"
+          />
+        </div>
+        <div class="card-body">
+          <h3>Rado Centrix Automatic</h3>
+          <p class="meta">39.5mm · Two-Tone Steel · Ceramic</p>
+          <div class="price-row">
+            <span class="price">PKR 540,000</span>
+            <button class="add-btn" onclick="addToBag(540000, 'Rado Centrix Automatic')">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-brand="tissot">
+        <div class="img-wrap">
+          <span class="badge">Tissot</span>
+          <img
+            src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=800&q=80"
+            alt="Tissot Seastar 1000 Chronograph"
+          />
+        </div>
+        <div class="card-body">
+          <h3>Tissot Seastar 1000</h3>
+          <p class="meta">45.5mm · Chronograph · Diver 300m</p>
+          <div class="price-row">
+            <span class="price">PKR 185,000</span>
+            <button class="add-btn" onclick="addToBag(185000, 'Tissot Seastar 1000')">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-brand="rado">
+        <div class="img-wrap">
+          <span class="badge">Rado</span>
+          <img
+            src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80"
+            alt="Rado HyperChrome Classic"
+          />
+        </div>
+        <div class="card-body">
+          <h3>Rado HyperChrome</h3>
+          <p class="meta">41mm · Black Ceramic · Swiss Auto</p>
+          <div class="price-row">
+            <span class="price">PKR 620,000</span>
+            <button class="add-btn" onclick="addToBag(620000, 'Rado HyperChrome')">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="heritage" id="heritage">
+      <div class="pillar">
+        <h4>100% Authentic</h4>
+        <p>Sealed Swiss references with international warranty cards and serial verification.</p>
+      </div>
+      <div class="pillar">
+        <h4>Insured Shipping</h4>
+        <p>Tamper-proof delivery across Lahore, Karachi, Islamabad, and nationwide.</p>
+      </div>
+      <div class="pillar">
+        <h4>Collector Support</h4>
+        <p>Guidance on sizing, strap care, and long-term mechanical servicing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>RETROLUXE</strong> · Curated Tissot &amp; Rado Timepieces · Pakistan</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
